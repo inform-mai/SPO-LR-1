@@ -1,0 +1,17 @@
+{% load static %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>404 - Страница не найдена</title>
+    <link rel="stylesheet" href="{% static 'booking/css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'booking/css/404.css' %}">
+</head>
+<body>
+  <div class="error-page">
+    <h1>404</h1>
+    <h2>Страница не найдена</h2>
+    <p>Запись, которую вы ищете, не существует.</p>
+    <a href="{% url 'reservation_list' %}" class="btn btn-primary">Вернуться к списку броней</a>
+  </div>
+</body>
+</html>

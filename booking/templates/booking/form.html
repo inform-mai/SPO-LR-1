@@ -1,16 +1,47 @@
-<!DOCTYPE html>
-<html lang="en">
+{% load static %}
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Создание записи</title>
+    <link rel="stylesheet" href="{% static 'booking/css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'booking/css/form.css' %}">
+    <link rel="stylesheet" href="{% static 'booking/css/errors.css' %}">
 </head>
 <body>
-    <h1>Бронирование оборудования</h1>
-    <form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Сохранить</button>
+    <h1>Создать бронирование</h1>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="errorlist">
+                {% for error in form.non_field_errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% for field in form %}
+            <label for="{{ field.id_for_label }}">
+                {{ field.label }}
+                {% if field.field.required %}<span style="color: red;">*</span>{% endif %}
+            </label>
+            {{ field }}
+            {% if field.errors %}
+                <div class="field-error">
+                    {% for error in field.errors %}
+                        • {{ error }}
+                    {% endfor %}
+                </div>
+            {% endif %}
+            {% if field.help_text %}
+                <small style="color: gray;">{{ field.help_text }}</small>
+            {% endif %}
+        {% endfor %}
+
+        <button type="submit">Сохранить</button>
     </form>
-    <a href="{% url 'reservation_list' %}">К списку</a>
+
+    <p><a href="{% url 'reservation_list' %}">← К списку</a></p>
 </body>
 </html>

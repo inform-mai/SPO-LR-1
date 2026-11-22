@@ -29,10 +29,10 @@ class Reservation(models.Model):
     def clean(self):
         super().clean()
         if self.start and self.end and self.start >= self.end:
-            raise ValidationError({"end": "Конец должен быть позже начала."})
+            raise ValidationError(message={"end": "Конец должен быть позже начала."}, code=422)
         if self.equipment and self.confirmed:
             if not self.equipment.is_active:
-                raise ValidationError("Нельзя бронировать неактивное оборудование.")
+                raise ValidationError(message="Нельзя бронировать неактивное оборудование.", code=422)
             if self.start and self.end:
                 conflicts = Reservation.objects.filter(
                     equipment=self.equipment, confirmed=True,
@@ -41,7 +41,7 @@ class Reservation(models.Model):
                 if self.pk:
                     conflicts = conflicts.exclude(pk=self.pk)
                 if conflicts.exists():
-                    raise ValidationError("Оборудование занято в выбранное время.")
+                    raise ValidationError(message="Оборудование занято в выбранное время.", code=422)
 
     def __str__(self):
         return f"{self.equipment} / {self.start} - {self.end}"

@@ -1,0 +1,96 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+  background: #f4f6f8;
+  color: #2c3e50;
+  line-height: 1.6;
+}
+
+h1 {
+  color: #1a252f;
+  border-bottom: 2px solid #2980b9;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+a {
+  color: #2980b9;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button, .btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s;
+  margin-right: 4px;
+  color: white;
+  background: #2980b9;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  display: inline-block;
+  line-height: 1.4;
+}
+
+.btn-primary {
+  background: #2980b9;
+  color: white;
+}
+
+button:hover, .btn:hover {
+  background: #1f6da0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+button:active, .btn:active {
+  transform: translateY(1px);
+}
+
+.btn-danger {
+  !important;
+}
+
+.btn-danger:hover {
+  background: #a03025 !important;
+}
+
+.btn-warning {
+  !important;
+}
+
+.btn-warning:hover {
+  background: #c96b1a !important;
+}
+
+.btn-secondary {
+  background: #7f8c8d !important;
+}
+
+.btn-secondary:hover {
+  background: #6c7a7b;
+}
+
+.nav-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.nav-links a {
+  font-weight: 600;
+}

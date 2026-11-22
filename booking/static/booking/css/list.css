@@ -1,0 +1,86 @@
+.filter-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: flex-end;
+  background: #ecf0f1;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.filter-form label {
+  display: block;
+  font-weight: 600;
+  color: #34495e;
+  flex: 1;
+  min-width: 150px;
+}
+
+.filter-form select,
+.filter-form input {
+  width: 100%;
+  padding: 8px 10px;
+  margin-top: 4px;
+  border: 1px solid #bdc3c7;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.filter-form button {
+  align-self: flex-end;
+  background: #ec0000;
+}
+
+.reservation-item {
+  background: white;
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  border-left: 4px solid #27ae60;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.reservation-item.cancelled {
+  border-left-color: #e74c3c;
+  opacity: 0.6;
+}
+
+.reservation-item.cancelled .reservation-info {
+  text-decoration: line-through;
+}
+
+.reservation-info {
+  flex: 1;
+}
+
+.reservation-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cancelled-badge {
+  display: inline-block;
+  background: #e74c3c;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 0.75em;
+  margin-left: 8px;
+  text-decoration: none;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: #7f8c8d;
+  background: white;
+  border-radius: 8px;
+  border: 2px dashed #bdc3c7;
+}

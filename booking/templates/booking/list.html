@@ -1,19 +1,57 @@
-<!DOCTYPE html>
-<html lang="en">
+{% load static %}
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Бронивание оборудования</title>
+    <link rel="stylesheet" href="{% static 'booking/css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'booking/css/list.css' %}">
+    <link rel="stylesheet" href="{% static 'booking/css/errors.css' %}">
 </head>
 <body>
     <h1>Мои бронирования</h1>
+
+    <form method="get" style="margin-bottom: 20px; padding: 10px; background: #f5f5f5; border-radius: 5px;">
+        <label>Оборудование:
+            <select name="equipment">
+                <option value="">Все</option>
+                {% for eq in equipments %}
+                    <option value="{{ eq.pk }}" {% if request.GET.equipment == eq.pk|stringformat:"s" %}selected{% endif %}>
+                        {{ eq.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>Статус:
+            <select name="confirmed">
+                <option value="">Все</option>
+                <option value="true" {% if request.GET.confirmed == "true" %}selected{% endif %}>Подтверждено</option>
+                <option value="false" {% if request.GET.confirmed == "false" %}selected{% endif %}>Отменено</option>
+            </select>
+        </label>
+
+        <label>Дата начала:
+            <input type="date" name="start_date" value="{{ request.GET.start_date }}">
+        </label>
+
+        <button type="submit">Применить</button>
+        <a href="{% url 'reservation_list' %}"><button type="button">Сбросить</button></a>
+    </form>
+
     <a href="{% url 'reservation_create' %}">Создать бронь</a>
     {% for item in items %}
     <div>
         {{ item.equipment.name }}: {{ item.start }} — {{ item.end }}
-        <a href="{% url 'reservation_edit' item.pk %}">Изменить</a>
-        <form method="post" action="{% url 'reservation_delete' item.pk %}">
+        <a href="{% url 'reservation_edit' item.pk %}" class="btn btn-primary">Изменить</a>
+
+        <form method="post" action="{% url 'reservation_delete' item.pk %}" class="btn btn-danger">
         {% csrf_token %}
         <button type="submit">Удалить</button>
+        </form>
+
+        <form method="post" action="{% url 'reservation_cancel' item.pk %}" class="btn btn-warning">
+        {% csrf_token %}
+        <button type="submit">Отменить</button>
         </form>
     </div>
     {% empty %}
