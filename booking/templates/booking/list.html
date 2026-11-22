@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <h1>Мои бронирования</h1>
+    <a href="{% url 'reservation_create' %}">Создать бронь</a>
+    {% for item in items %}
+    <div>
+        {{ item.equipment.name }}: {{ item.start }} — {{ item.end }}
+        <a href="{% url 'reservation_edit' item.pk %}">Изменить</a>
+        <form method="post" action="{% url 'reservation_delete' item.pk %}">
+        {% csrf_token %}
+        <button type="submit">Удалить</button>
+        </form>
+    </div>
+    {% empty %}
+    <p>Бронирований пока нет.</p>
+    {% endfor %}
+</body>
+</html>
